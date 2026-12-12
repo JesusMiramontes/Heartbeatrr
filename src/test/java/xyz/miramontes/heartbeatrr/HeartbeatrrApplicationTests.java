@@ -5,7 +5,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import xyz.miramontes.heartbeatrr.service.DiscordService;
 
-@SpringBootTest
+// No services configured, so the scheduled check never calls the real network
+@SpringBootTest(properties = "heartbeatrr.services.urls={:}")
 class HeartbeatrrApplicationTests {
 
     @MockBean private DiscordService discordService;
