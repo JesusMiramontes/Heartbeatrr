@@ -1,5 +1,7 @@
 package xyz.miramontes.heartbeatrr.util;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -20,23 +22,23 @@ public final class DisplayFormatter {
      * @return the duration as text, or an empty string when {@code seconds} is zero
      */
     public static String humanizeSeconds(int seconds) {
-        StringBuilder output = new StringBuilder();
+        List<String> parts = new ArrayList<>();
 
         int days = seconds / SECONDS_PER_DAY;
         seconds %= SECONDS_PER_DAY;
-        if (days > 0) output.append(days).append(days > 1 ? " days " : " day ");
+        if (days > 0) parts.add(days + (days > 1 ? " days" : " day"));
 
         int hours = seconds / SECONDS_PER_HOUR;
         seconds %= SECONDS_PER_HOUR;
-        if (hours > 0) output.append(hours).append(hours > 1 ? " hours " : " hour ");
+        if (hours > 0) parts.add(hours + (hours > 1 ? " hours" : " hour"));
 
         int minutes = seconds / SECONDS_PER_MINUTE;
         seconds %= SECONDS_PER_MINUTE;
-        if (minutes > 0) output.append(minutes).append(minutes > 1 ? " minutes " : " minute ");
+        if (minutes > 0) parts.add(minutes + (minutes > 1 ? " minutes" : " minute"));
 
-        if (seconds > 0) output.append(seconds).append(seconds > 1 ? " seconds" : " second");
+        if (seconds > 0) parts.add(seconds + (seconds > 1 ? " seconds" : " second"));
 
-        return output.toString();
+        return String.join(" ", parts);
     }
 
     /**

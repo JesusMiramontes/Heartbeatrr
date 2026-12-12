@@ -23,7 +23,7 @@ class DisplayFormatterTest {
         "180122, 2 days 2 hours 2 minutes 2 seconds"
     })
     void humanizeSecondsUsesTheLargestUnitsAndPlurals(int seconds, String expected) {
-        assertThat(DisplayFormatter.humanizeSeconds(seconds).strip()).isEqualTo(expected);
+        assertThat(DisplayFormatter.humanizeSeconds(seconds)).isEqualTo(expected);
     }
 
     @Test
