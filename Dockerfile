@@ -6,7 +6,7 @@ WORKDIR /workspace
 COPY pom.xml ./
 RUN mvn -B -q dependency:go-offline
 COPY src/ src/
-RUN mvn -B -q package -DskipTests -Dspotless.check.skip=true
+RUN mvn -B -q package -DskipTests
 
 # --- Runtime stage -----------------------------------------------------------
 FROM eclipse-temurin:21-jre
