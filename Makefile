@@ -45,7 +45,7 @@ bump_version:
 	@echo "Version bumped to $(NEW_VERSION)."
 
 # Build, save, and push the image
-release: build_and_save push bump_version
+release: bump_version build_and_save push
 	@echo "Release completed for $(FULL_IMAGE_NAME):$(IMAGE_TAG)."
 
 # Default target: Build, save, push, and bump the version
