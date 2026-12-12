@@ -12,20 +12,26 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 
 /**
- * Service responsible for checking the health status of an endpoint. Uses programmatic retry
- * mechanisms for handling transient failures.
+ * Checks the health of a single HTTP endpoint. Network errors and 5xx responses are retried with
+ * the {@link RetryTemplate}; when the retries run out the endpoint is reported as {@link
+ * HttpStatus#SERVICE_UNAVAILABLE}. 4xx responses count as reachable and are not retried.
  */
 @Service
 @Slf4j
 public class RetryableHealthCheckService {
 
     private final RetryTemplate retryTemplate;
+    private final RestTemplate restTemplate;
 
-    @Value("${heartbeatrr.connection.timeout}")
-    private int connectionTimeout;
-
-    public RetryableHealthCheckService(RetryTemplate retryTemplate) {
+    /**
+     * @param retryTemplate the retry policy for each check
+     * @param connectionTimeout connect and read timeout, in milliseconds
+     */
+    public RetryableHealthCheckService(
+            RetryTemplate retryTemplate,
+            @Value("${heartbeatrr.connection.timeout}") int connectionTimeout) {
         this.retryTemplate = retryTemplate;
+        this.restTemplate = createRestTemplate(connectionTimeout);
     }
 
     /**
@@ -38,18 +44,14 @@ public class RetryableHealthCheckService {
         return retryTemplate.execute(
                 context -> {
                     try {
-                        // RestTemplate with a configured timeout
-                        RestTemplate restTemplate = getRestTemplateWithTimeout(connectionTimeout);
-                        // Make the GET request and handle success
                         ResponseEntity<String> response =
                                 restTemplate.getForEntity(endpointUrl, String.class);
                         return handleSuccess(endpointUrl, response);
                     } catch (ResourceAccessException e) {
-                        // Handle failure and re-throw to trigger retry
+                        // Log, then re-throw so the RetryTemplate tries again
                         handleFailure(endpointUrl, e);
                         throw e;
                     } catch (HttpClientErrorException e) {
-                        // Handle client errors like 4xx responses
                         return handleClientError(endpointUrl, e);
                     }
                 },
@@ -87,11 +89,11 @@ public class RetryableHealthCheckService {
                 HttpStatus.SERVICE_UNAVAILABLE);
     }
 
-    /** Creates a RestTemplate instance with connection and read timeouts. */
-    private RestTemplate getRestTemplateWithTimeout(int timeout) {
+    /** Creates a RestTemplate whose connect and read timeouts are both {@code timeout} ms. */
+    private static RestTemplate createRestTemplate(int timeout) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(timeout); // Set the connection timeout
-        factory.setReadTimeout(timeout); // Set the read timeout
+        factory.setConnectTimeout(timeout);
+        factory.setReadTimeout(timeout);
         return new RestTemplate(factory);
     }
 }
