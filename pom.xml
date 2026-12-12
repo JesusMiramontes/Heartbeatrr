@@ -10,21 +10,18 @@
 	</parent>
 	<groupId>xyz.miramontes</groupId>
 	<artifactId>heartbeatrr</artifactId>
-	<version>1.0.0</version>
+	<version>1.0.2</version>
 	<name>heartbeatrr</name>
-	<description>Checks if the services are alive</description>
-	<url/>
+	<description>Scheduled HTTP health checks with retries and Discord alerts</description>
+	<url>https://github.com/JesusMiramontes/Heartbeatrr</url>
 	<licenses>
-		<license/>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0</url>
+		</license>
 	</licenses>
-	<developers>
-		<developer/>
-	</developers>
 	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
+		<url>https://github.com/JesusMiramontes/Heartbeatrr</url>
 	</scm>
 	<properties>
 		<java.version>21</java.version>
@@ -55,17 +52,6 @@
 			<groupId>org.springframework.retry</groupId>
 			<artifactId>spring-retry</artifactId>
 		</dependency>
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>spring-aspects</artifactId>
-		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.apache.httpcomponents.client5/httpclient5 -->
-		<dependency>
-			<groupId>org.apache.httpcomponents.client5</groupId>
-			<artifactId>httpclient5</artifactId>
-			<version>5.4</version>
-		</dependency>
-
 	</dependencies>
 
 	<build>
@@ -87,19 +73,6 @@
 				<artifactId>spotless-maven-plugin</artifactId>
 				<version>2.43.0</version>
 				<configuration>
-					<formats>
-						<format>
-							<includes>
-								<include>*.md</include>
-								<include>.gitignore</include>
-							</includes>
-							<trimTrailingWhitespace />
-							<indent>
-								<tabs>true</tabs>
-								<spacesPerTab>4</spacesPerTab>
-							</indent>
-						</format>
-					</formats>
 					<java>
 						<googleJavaFormat>
 							<version>1.19.2</version>
@@ -111,7 +84,7 @@
 				<executions>
 					<execution>
 						<goals>
-							<goal>apply</goal>
+							<goal>check</goal>
 						</goals>
 					</execution>
 				</executions>

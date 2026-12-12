@@ -2,11 +2,10 @@ package xyz.miramontes.heartbeatrr;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
+/** Entry point for Heartbeatrr: scheduled HTTP health checks with Discord alerts. */
 @SpringBootApplication
-@EnableRetry
 @EnableScheduling
 public class HeartbeatrrApplication {
 
