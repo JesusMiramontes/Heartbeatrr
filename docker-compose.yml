@@ -13,7 +13,6 @@ services:
       # Seconds between two health-check rounds (1800 = 30 minutes)
       - HEARTBEATRR_HEALTHCHECK_SCHEDULE_DELAY=1800
       # Services to monitor, as a map of name -> URL
-      - >
-        HEARTBEATRR_SERVICES_URLS={"Google":"http://google.com"}
-      # Discord webhook that receives the alerts (https://discord.com/api/webhooks/<id>/<token>)
+      - HEARTBEATRR_SERVICES_URLS={"Google":"http://google.com"}
+      # REQUIRED: Discord webhook that receives the alerts (https://discord.com/api/webhooks/<id>/<token>)
       - HEARTBEATRR_DISCORD_SERVICE_WEBHOOK=

@@ -41,7 +41,7 @@ Every setting is a Spring property and can also be set as an environment variabl
 | Environment variable | Property | Default | Description |
 | --- | --- | --- | --- |
 | `HEARTBEATRR_SERVICES_URLS` | `heartbeatrr.services.urls` | `{Google: 'http://google.com'}` | Map of service name to URL, e.g. `{"Plex":"http://nas:32400"}` |
-| `HEARTBEATRR_DISCORD_SERVICE_WEBHOOK` | `heartbeatrr.discord.service.webhook` | placeholder | Discord webhook URL that receives the alerts |
+| `HEARTBEATRR_DISCORD_SERVICE_WEBHOOK` | `heartbeatrr.discord.service.webhook` | **required** | Discord webhook URL that receives the alerts. The app posts to it on startup and will not start without a valid one |
 | `HEARTBEATRR_HEALTHCHECK_SCHEDULE_DELAY` | `heartbeatrr.healthcheck.schedule.delay` | `60` | Seconds between two rounds of checks |
 | `HEARTBEATRR_RETRY_MAX_ATTEMPTS` | `heartbeatrr.retry.max.attempts` | `3` | Attempts per service before it counts as down |
 | `HEARTBEATRR_RETRY_BACKOFF_DELAY` | `heartbeatrr.retry.backoff.delay` | `100` | Milliseconds between attempts |
