@@ -12,7 +12,9 @@ IMAGE_TAG = $(IMAGE_VERSION)
 # Full image name with Docker Hub username
 FULL_IMAGE_NAME = $(DOCKER_USER)/$(IMAGE_NAME)
 
-# Default target: Build the Docker image with version and latest tag
+.PHONY: build save build_and_save clean push bump_version release test
+
+# Build the Docker image (multi-stage: compiles the jar inside Docker) and tag it as latest
 build:
 	@echo "Building Docker image: $(FULL_IMAGE_NAME):$(IMAGE_TAG) and tagging as latest..."
 	docker build -t $(FULL_IMAGE_NAME):$(IMAGE_TAG) -t $(FULL_IMAGE_NAME):latest -f $(DOCKERFILE_PATH) .
@@ -37,7 +39,7 @@ push:
 	docker push $(FULL_IMAGE_NAME):$(IMAGE_TAG)
 	docker push $(FULL_IMAGE_NAME):latest
 
-# Increment the version number (minor version bump)
+# Increment the version number (patch version bump)
 bump_version:
 	@echo "Bumping version number..."
 	$(eval NEW_VERSION=$(shell echo $(IMAGE_VERSION) | awk -F. '{$$NF++; print $$0}' OFS=.))
@@ -48,5 +50,6 @@ bump_version:
 release: bump_version build_and_save push
 	@echo "Release completed for $(FULL_IMAGE_NAME):$(IMAGE_TAG)."
 
-# Default target: Build, save, push, and bump the version
-default: build_and_save push bump_version
+# Run the test suite
+test:
+	./mvnw -B verify

@@ -1,0 +1,6 @@
+target/
+.git/
+.idea/
+.vscode/
+*.tar
+.DS_Store
